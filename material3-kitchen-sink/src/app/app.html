@@ -1,0 +1,529 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="sidenavOpened.set(!sidenavOpened())">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Angular Material 3 Kitchen Sink</span>
+  <span style="flex: 1"></span>
+  <button mat-icon-button matTooltip="Toggle dark mode" (click)="toggleDarkMode()">
+    <mat-icon>{{ darkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav [opened]="sidenavOpened()" mode="side">
+    <mat-nav-list>
+      @for (section of sections; track section.id) {
+        <a mat-list-item
+           [activated]="activeSection() === section.id"
+           (click)="scrollTo(section.id)">
+          <mat-icon matListItemIcon>{{ section.icon }}</mat-icon>
+          <span matListItemTitle>{{ section.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="content">
+
+      <!-- BUTTONS -->
+      <section id="buttons">
+        <h2 class="section-title">Buttons</h2>
+        <div class="component-grid">
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Basic Buttons</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="button-row">
+                <button mat-button>Basic</button>
+                <button mat-raised-button>Raised</button>
+                <button mat-flat-button>Flat</button>
+                <button mat-stroked-button>Stroked</button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Icon Buttons</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="button-row">
+                <button mat-icon-button><mat-icon>home</mat-icon></button>
+                <button mat-icon-button><mat-icon>favorite</mat-icon></button>
+                <button mat-icon-button><mat-icon>delete</mat-icon></button>
+                <button mat-fab><mat-icon>add</mat-icon></button>
+                <button mat-mini-fab><mat-icon>edit</mat-icon></button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Extended FAB</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="button-row">
+                <button mat-fab extended>
+                  <mat-icon>navigation</mat-icon>
+                  Navigate
+                </button>
+                <button mat-fab extended color="tertiary">
+                  <mat-icon>add</mat-icon>
+                  Create
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Button Toggle</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-button-toggle-group>
+                <mat-button-toggle value="bold"><mat-icon>format_bold</mat-icon></mat-button-toggle>
+                <mat-button-toggle value="italic"><mat-icon>format_italic</mat-icon></mat-button-toggle>
+                <mat-button-toggle value="underline"><mat-icon>format_underlined</mat-icon></mat-button-toggle>
+              </mat-button-toggle-group>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- FORM CONTROLS -->
+      <section id="forms">
+        <h2 class="section-title">Form Controls</h2>
+        <div class="component-grid">
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Text Fields</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="form-fields">
+                <mat-form-field appearance="fill">
+                  <mat-label>Filled input</mat-label>
+                  <input matInput placeholder="Type something...">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Outlined input</mat-label>
+                  <input matInput placeholder="Type something...">
+                  <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Textarea</mat-label>
+                  <textarea matInput rows="3"></textarea>
+                </mat-form-field>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Select & Autocomplete</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="form-fields">
+                <mat-form-field appearance="outline">
+                  <mat-label>Favorite color</mat-label>
+                  <mat-select [value]="favoriteColor()" (selectionChange)="favoriteColor.set($event.value)">
+                    <mat-option value="red">Red</mat-option>
+                    <mat-option value="green">Green</mat-option>
+                    <mat-option value="blue">Blue</mat-option>
+                    <mat-option value="purple">Purple</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                @if (favoriteColor()) {
+                  <p>You selected: <strong>{{ favoriteColor() }}</strong></p>
+                }
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Search fruits</mat-label>
+                  <input matInput
+                         [matAutocomplete]="auto"
+                         [value]="searchQuery()"
+                         (input)="searchQuery.set($any($event.target).value)">
+                  <mat-autocomplete #auto="matAutocomplete">
+                    @for (fruit of filteredFruits(); track fruit) {
+                      <mat-option [value]="fruit">{{ fruit }}</mat-option>
+                    }
+                  </mat-autocomplete>
+                </mat-form-field>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Toggles & Checks</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="form-fields">
+                <mat-checkbox [checked]="checkboxValue()"
+                              (change)="checkboxValue.set($event.checked)">
+                  Checked: {{ checkboxValue() }}
+                </mat-checkbox>
+
+                <mat-radio-group [value]="radioValue()"
+                                 (change)="radioValue.set($event.value)">
+                  <mat-radio-button value="option1">Option 1</mat-radio-button>
+                  <mat-radio-button value="option2">Option 2</mat-radio-button>
+                  <mat-radio-button value="option3">Option 3</mat-radio-button>
+                </mat-radio-group>
+                <p>Selected: {{ radioValue() }}</p>
+
+                <mat-slide-toggle [checked]="toggleValue()"
+                                  (change)="toggleValue.set($event.checked)">
+                  @if (toggleValue()) {
+                    Enabled
+                  } @else {
+                    Disabled
+                  }
+                </mat-slide-toggle>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Slider & Datepicker</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="form-fields">
+                <mat-slider min="0" max="100" step="1" showTickMarks discrete>
+                  <input matSliderThumb
+                         [value]="sliderValue()"
+                         (valueChange)="sliderValue.set($event)">
+                </mat-slider>
+                <p>Slider value: {{ sliderValue() }}</p>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Pick a date</mat-label>
+                  <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate">
+                  <mat-datepicker-toggle matIconSuffix [for]="picker" />
+                  <mat-datepicker #picker />
+                </mat-form-field>
+
+                @if (selectedDate()) {
+                  <p>Selected date: {{ selectedDate() | date }}</p>
+                }
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- CARDS -->
+      <section id="cards">
+        <h2 class="section-title">Cards</h2>
+        <div class="component-grid">
+          <mat-card class="component-card">
+            <mat-card-header>
+              <mat-card-title>Elevated Card</mat-card-title>
+              <mat-card-subtitle>Default card style</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <p>This is an elevated card using the default Material 3 appearance with shadow elevation.</p>
+            </mat-card-content>
+            <mat-card-actions align="end">
+              <button mat-button>Cancel</button>
+              <button mat-flat-button>Save</button>
+            </mat-card-actions>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Outlined Card</mat-card-title>
+              <mat-card-subtitle>With border outline</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <p>This card uses the outlined appearance, a new M3 style variant.</p>
+            </mat-card-content>
+            <mat-card-actions align="end">
+              <button mat-button>Learn More</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- CHIPS & BADGES -->
+      <section id="chips">
+        <h2 class="section-title">Chips & Badges</h2>
+        <div class="component-grid">
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Chips</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-chip-set>
+                @for (chip of selectedChips(); track chip) {
+                  <mat-chip (removed)="removeChip(chip)">
+                    {{ chip }}
+                    <button matChipRemove>
+                      <mat-icon>cancel</mat-icon>
+                    </button>
+                  </mat-chip>
+                }
+              </mat-chip-set>
+
+              <h4>Filter Chips</h4>
+              <mat-chip-listbox>
+                @for (chip of availableChips(); track chip) {
+                  <mat-chip-option>{{ chip }}</mat-chip-option>
+                }
+              </mat-chip-listbox>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Badges & Tooltips</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="button-row">
+                <button mat-icon-button matBadge="5" matBadgeColor="accent">
+                  <mat-icon>mail</mat-icon>
+                </button>
+                <button mat-icon-button matBadge="12" matBadgeColor="warn">
+                  <mat-icon>notifications</mat-icon>
+                </button>
+                <span matBadge="!" matBadgeOverlap="false">Text with badge</span>
+              </div>
+              <div class="button-row" style="margin-top: 16px">
+                <button mat-raised-button matTooltip="This is a tooltip!" matTooltipPosition="above">
+                  Hover me
+                </button>
+                <button mat-stroked-button matTooltip="Tooltip below" matTooltipPosition="below">
+                  Or me
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress">
+        <h2 class="section-title">Progress Indicators</h2>
+        <div class="component-grid">
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Progress Bars</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="progress-section">
+                <p>Determinate ({{ progressValue() }}%)</p>
+                <mat-progress-bar mode="determinate" [value]="progressValue()" />
+                <mat-slider min="0" max="100" step="1" style="width: 100%">
+                  <input matSliderThumb
+                         [value]="progressValue()"
+                         (valueChange)="progressValue.set($event)">
+                </mat-slider>
+
+                <p>Buffer</p>
+                <mat-progress-bar mode="buffer" [value]="progressValue()" [bufferValue]="bufferValue()" />
+
+                <p>Indeterminate</p>
+                <mat-progress-bar mode="indeterminate" />
+
+                <p>Query</p>
+                <mat-progress-bar mode="query" />
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Progress Spinners</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="spinner-row">
+                <mat-spinner diameter="40" />
+                <mat-spinner diameter="60" />
+                <mat-progress-spinner mode="determinate" [value]="progressValue()" diameter="60" />
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section id="tabs">
+        <h2 class="section-title">Tabs</h2>
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <mat-tab-group>
+              <mat-tab label="First">
+                <div class="tab-content">
+                  <h3>First Tab Content</h3>
+                  <p>Material 3 tabs with updated styling and animations.</p>
+                </div>
+              </mat-tab>
+              <mat-tab label="Second">
+                <div class="tab-content">
+                  <h3>Second Tab Content</h3>
+                  <p>Each tab can contain any Angular content.</p>
+                </div>
+              </mat-tab>
+              <mat-tab label="Third">
+                <div class="tab-content">
+                  <h3>Third Tab Content</h3>
+                  <p>Tabs support lazy loading with ng-template.</p>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+      <!-- EXPANSION PANELS -->
+      <section id="expansion">
+        <h2 class="section-title">Expansion Panels</h2>
+        <mat-accordion>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>What is Material 3?</mat-panel-title>
+              <mat-panel-description>Overview</mat-panel-description>
+            </mat-expansion-panel-header>
+            <p>Material 3 (M3) is the latest version of Google's Material Design system, featuring dynamic color, updated components, and refined typography.</p>
+          </mat-expansion-panel>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>Theming in M3</mat-panel-title>
+              <mat-panel-description>Color system</mat-panel-description>
+            </mat-expansion-panel-header>
+            <p>M3 uses a tonal palette system with primary, secondary, tertiary, error, and neutral color roles. Angular Material's mat.theme() mixin generates CSS custom properties for all these roles.</p>
+          </mat-expansion-panel>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>Angular Signals</mat-panel-title>
+              <mat-panel-description>Reactivity</mat-panel-description>
+            </mat-expansion-panel-header>
+            <p>Signals are Angular's fine-grained reactivity primitive. They provide synchronous, glitch-free state management and integrate with change detection for optimal performance.</p>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </section>
+
+      <!-- TABLE -->
+      <section id="table">
+        <h2 class="section-title">Data Table</h2>
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <table mat-table [dataSource]="tableData">
+              @for (column of displayedColumns; track column) {
+                <ng-container [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef>{{ column | titlecase }}</th>
+                  <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+                </ng-container>
+              }
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+            <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons />
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+      <!-- STEPPER -->
+      <section id="stepper">
+        <h2 class="section-title">Stepper</h2>
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <mat-stepper [orientation]="stepperOrientation()" linear>
+              <mat-step label="Select a framework">
+                <p>Choose your preferred framework for development.</p>
+                <button mat-flat-button matStepperNext>Next</button>
+              </mat-step>
+              <mat-step label="Configure theming">
+                <p>Set up your Material 3 theme with custom colors.</p>
+                <div class="button-row">
+                  <button mat-stroked-button matStepperPrevious>Back</button>
+                  <button mat-flat-button matStepperNext>Next</button>
+                </div>
+              </mat-step>
+              <mat-step label="Build components">
+                <p>Start building your application with M3 components!</p>
+                <div class="button-row">
+                  <button mat-stroked-button matStepperPrevious>Back</button>
+                  <button mat-flat-button>Done</button>
+                </div>
+              </mat-step>
+            </mat-stepper>
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+      <!-- DIALOG & SNACKBAR -->
+      <section id="dialogs">
+        <h2 class="section-title">Dialog & Snackbar</h2>
+        <div class="component-grid">
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Dialog</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Open a Material 3 styled dialog window.</p>
+              <button mat-flat-button (click)="openDialog()">Open Dialog</button>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" class="component-card">
+            <mat-card-header>
+              <mat-card-title>Snackbar</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Show a brief message at the bottom of the screen.</p>
+              <button mat-flat-button (click)="openSnackBar()">Show Snackbar</button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <!-- MENUS -->
+      <section id="menus">
+        <h2 class="section-title">Menu</h2>
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <div class="button-row">
+              <button mat-flat-button [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+                Open Menu
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item>
+                  <mat-icon>settings</mat-icon>
+                  <span>Settings</span>
+                </button>
+                <button mat-menu-item>
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profile</span>
+                </button>
+                <mat-divider />
+                <button mat-menu-item>
+                  <mat-icon>logout</mat-icon>
+                  <span>Logout</span>
+                </button>
+              </mat-menu>
+
+              <button mat-stroked-button [matMenuTriggerFor]="nestedMenu">
+                Nested Menu
+              </button>
+              <mat-menu #nestedMenu="matMenu">
+                <button mat-menu-item [matMenuTriggerFor]="subMenu">Format</button>
+                <button mat-menu-item>Share</button>
+              </mat-menu>
+              <mat-menu #subMenu="matMenu">
+                <button mat-menu-item>Bold</button>
+                <button mat-menu-item>Italic</button>
+                <button mat-menu-item>Underline</button>
+              </mat-menu>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
